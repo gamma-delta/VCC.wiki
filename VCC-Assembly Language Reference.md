@@ -121,6 +121,10 @@ Sets the math flags and move flags.
 
 Sets the math flags.
 
+### EMERGENCY
+
+`EMERGENCY`: Causes the CPU to have an emergency.
+
 ### INC
 
 `INC R0`: Add 1 to R0.
