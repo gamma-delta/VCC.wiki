@@ -1,5 +1,3 @@
-# Computer Components
-
 The essential parts of a computer are:
 * Exactly one Motherboard Block, which serves as the controller and clock.
 * 1 or more CPUs, which each have one thread of execution. You probably need just 1 for now.

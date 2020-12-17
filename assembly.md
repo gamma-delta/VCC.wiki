@@ -1,2 +1,0 @@
-# VCC-Assembly Language Reference
-
