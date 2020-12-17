@@ -16,6 +16,9 @@ If you want to work with things that aren't integers, you will want:
 * Floating Point Registers, which are like registers but hold 64-bit floating-point numbers.
 * Floating Arithmetic and Logic Units, which do math on floating point numbers
 
+To have some prettier output:
+* Printers print stuff out... of course.
+
 And finally, if your computer gets very large you may want some Connection Chassis to wire it all together.
 
 ## Motherboard Block
@@ -95,9 +98,9 @@ For example:
 ```
 
 Note how, although R2's closest block is only 1 block away from the motherboard, it comes after R1 because R1 is only
-3 chassis away but R2 is 4.
+3 chassis away but R2 is 4. R0 has 16 bits, R1 has 32 bits, R2 has 40 bits, and R3 has 24 bits.
 
-R0 has 16 bits, R1 has 32 bits, R2 has 40 bits, and R3 has 24 bits.
+A computer can only use 256 separate registers (but each of those registers can be as large as you like).
 
 ...Okay, maybe there's *some* limit to register size, like render distance. But no practical limit.
 
@@ -112,7 +115,7 @@ Please do not do this.
 Your computer's program is stored on Executable Memory Blocks, or XRAM Blocks for short. 
 
 As a safety measure, if a CPU's IP is pointing outside of an executable memory block and it tries to execute, it will
-instead halt.
+instead halt. (This is basically the only safety measure in this mod.)
 
 Each XRAM holds 256 bytes of memory. (Note that's also how many bytes a CPU can execute without
 the IP extended by registers.) This is not very much memory. You probably want many XRAM blocks.
@@ -122,8 +125,8 @@ To get your program onto one of these, use a punch card. Each punch card also ho
 Each CPU indexes XRAM blocks by their *taxicab distance to the CPU*.
 When a computer is started, each CPU's IP starts at the beginning of its first XRAM block. If the IP is higher than the 
 size of that XRAM block, it executes the next one, and so on. If two are equidistant, it picks at random which it will
-execute from every instruction. If its IP is too high for any XRAM block, it will loop back to the beginning.
-Look at this example:
+execute from every instruction. If its IP is too high for any XRAM block, the CPU will have an emergency.
+See the following example:
 
 ```
 #....   | Legend
@@ -142,15 +145,19 @@ below them where you can't see.)
 
 Note that "picks at random" does not mean "picks an XRAM and sticks to it," it means "randomly picks every time it 
 executes." So in this example, CPU 0 might execute from E, then from F a couple times, and then from E again, until it's
-IP is high enough to land it squarely back at F.
+IP is high enough to land it squarely back at A.
 
 Note this also means you probably want a Jump instruction at the end of each group of XRAM to prevent these shenanigans.
+
+There are also *emergency executable memory blocks* or EXRAM blocks. When a CPU has an emergency, if there is an EXRAM
+block on the computer, instead of setting its IP to 0 it will set its IP to the beginning of the closest EXRAM block.
+If there are multiple it will pick one at random. It is otherwise exactly the same as an XRAM block.
 
 ## Memory Blocks
 
 Memory blocks (aka RAM blocks) are just like Executable Memory Blocks, but they can't be executed. In return, they each
-hold 65,536 bytes of memory, so it requires 16 bits to index into one. (65,536 bytes is 16 KiB. That is less space than
-this document. Ouch.)
+hold 65,536 bytes of memory, so it requires 16 bits to index into one. (65,536 bytes is 16 KiB. This document takes
+more than 16 KiB. Ouch.)
 
 You can't manually change the contents of a memory block; only your computer can do that.
 
@@ -165,20 +172,26 @@ When a computer is powered off, the memory of all memory blocks becomes 0.
 Read-Only Memory Blocks (aka ROM blocks) are just like Memory Blocks (which are just like Executable Memory Blocks), but
 the computer cannot write to them, only read from them.
 
-In return, these hold 1 MiB, or the same as 64 Memory Blocks. You need 20-ish bits to index into one of these.
+In return, these hold 1,048,576 bytes, or the same as 16 Memory Blocks, or about a megabyte.
+You need 20 bits to index into one of these.
 
 Three ROM Blocks are enough to hold original Doom. If anyone gets Doom to run on a VCC computer I will be
 incredibly impressed.
 
 You can load data onto one of these with a Floppy Disk, which also holds 1 MiB (without enchants).
 
+These keep their data when the computer is powered off.
+
 ## Data Interface
 
 A Data Interface is used to read and write data to other computers and devices. They are used along with a CPU's 
-`READI` and `WRITEI` instructions. (Read more about them on the page about the assembly language.)
+`READ` and `WRITE` instructions. (Read more about them on the page about the assembly language.)
 
 Data Interfaces are *blocking*. This means if a CPU tries to write to a Data Interface, it will wait until something
 accepts that data, and if it tries to read from a Data Interface, it will wait until something gives it data.
+
+CPUs index Data Interfaces via their taxicab distance from the CPU, and ties are random, etc.
+A CPU can only use 256 different interfaces.
 
 Data Interfaces each have one "hot" side; this is the side where the data moves through.
 
@@ -199,7 +212,9 @@ CPU was trying to write, it will discard the value and continue. If the CPU was 
 ## Redstone Interrupt
 
 When a redstone interrupt receives a rising edge signal, it immediately sets the IP of the closest CPU to the value 
-it was powered with. If two CPUs are equally close, it chooses randomly. (You've seen this song and dance before.)
+it was powered with. If the CPU was waiting on something, it stops waiting.
+ 
+If two CPUs are equally close, it chooses which one to interrupt randomly. (You've seen this song and dance before.)
 
 ## Storage Drives
  
@@ -347,6 +362,26 @@ Letters: CPUs
 In this example, every tick FALU 1 will execute, then CPU A, then FALU 2, then CPU B.
 
 See the VCC assembly language guide for more information, including what the operations do.
+
+## Printer
+
+Printers are strange and temperamental artifacts.
+
+There are two types of printers. 
+
+* Animated Quills are feathers imbued with a spark of life and trained how to listen to Data Interfaces. They require
+ink and paper. You can buy them from priests.
+* Bamblaze Printers use the fiery heat of a blaze rod and the fecundity of the jungle's bamboo to automatically
+grow bamboo into paper and scorch it black. Practically speaking this means you don't need to supply it with ink
+or paper.
+
+Both of them interface with a computer in the same way; a Data Interface on its back. Writing data to that interface
+as UTF-8 data prints it out. (Invalid UTF-8 is replaced with the � character.)
+
+The paper will break off as an item:
+* Once it reaches 24 columns or
+* The printer is sent `0x0` or
+* The player shift-right clicks the printer.
 
 ## Connection Chassis
 
