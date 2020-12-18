@@ -73,50 +73,22 @@ your CPU.
 
 One of your computer's data interfaces. In assembly, they are written `D0`, `D1`, `D2`... etc.
 
-### Memory Address
+### External Location
 
-Putting a `*` sign before a Sized Value makes it into a memory address. This will read from memory at that point.
+This refers to some data location not in the CPU or its registers.
 
-* `*0x1234`: the value at memory location 0x1234
-* `*R0`: the value at wherever R0 points to. If R0 contains `0x4433`, this is the value at location 0x4433.
-* `*D3`: read a value from Data Interface #3, and use it as an index.
+Using a sized value as an External Location will read/write at that location in the CPU's memory.
 
-Memory addresses are not sized by default; it just says where to start, not how many bytes afterwards are in your
-value. You can coerce one into being sized by putting a literal after the asterisk, and a `'` to end it.
-See this example:
-
-```
-Here are the first 8 bytes in the computer's memory.
-Don't worry about what they contain right now; just think about
-their indices.
-[0] [1] [2] [3] [4] [5] [6] [7]
-
-`*2` refers to:
-[0] [1] [2] [3] [4] [5] [6] [7]
-         ^---... an unsized value starting at address 2
-
-`*4'2` refers to:
-[0] [1] [2] [3] [4] [5] [6] [7]
-         ^^^^^^^^^^^^^ ... these specific 4 bytes.
-```
-
-You can use multiple of these. `**8'0xBEAD` means look at address 0xBEAD, read 8 bytes, and use *that* value as an
-index.
-
-These are alternately known as references or pointers.
+Using a Data Interface as an External Location will read/write at that interface.
 
 ### Value
 
 Any number. The opcode will only ever read from these. This can be a literal number, a register, an address
 in memory, or a data interface.
 
-### Sized Value
+### Immediate Value
 
-A Value with a known size. AKA, a literal number or a register.
-
-### Location
-
-Any writeable location. This can be a register, a data interface, or a memory location.
+A Value that can be gotten immediately. This means a literal or a register.
 
 ## Constants
 
@@ -134,10 +106,10 @@ Documentation for each opcode uses these abbreviations:
 
 | Name | Abbreviation |
 | ---- | ------------ |
-| Value | `V` | 
-| Sized Value | `SV` |
-| Location | `L` |
 | Register | `R` |
+| Immediate Value | `IV` |
+| Location | `L` |
+| External Location | `XL` |
 | Jump Location | `J` |
 
 After the abbreviation there is a number. This is just its index in the list of arguments, to make it easier to 
@@ -148,17 +120,15 @@ in this documentation, but they are interchangable.
 
 ### ADD
 
-`ADD R0 V1`: Calculate R0 + V1, and store the result in R0. The size of V1 is considered the same as the size of R0.
+`ADD R0 IV1`: Calculate R0 + IV1, and store the result in R0.
 
 This works with signed and unsigned numbers (thanks, 2s complement!).
 
-Sets the math flags.
-
-### ADDS
-
-`ADDS R0 SV1`: Calculate R0 + SV1, and store the result in R0.
-
 Sets the math flags and move flags.
+
+### COPY
+
+`COPY R0 XL1 XL2`: Copy R0 bytes from XL1 and write them to XL2.
 
 ### DEC
 
@@ -188,13 +158,13 @@ The various types of jump.
 
 ### MOV
 
-`MOV SV0 L1`: Copy the value in SV0 to L1.
+`MOV IV0 R1`: Copy the value in SV0 to R1.
 
 Sets the move flags.
 
 ### MOVK
 
-`MOVK SV0 L1`: Copy the value in SV0 to L1. If SV0 is smaller than L1, keep the most significant bits of L1 while
+`MOVK IV0 R1`: Copy the value in IV0 to R1. If IV0 is smaller than R1, keep the most significant bits of R1 while
 overwriting the least significant bits.
 
 Example:
@@ -216,40 +186,22 @@ Sets the move flags.
 
 `NEG R0`: Negate the value of R0: negative becomes positive and positive becomes negative. 0 stays the same.
 
-Sets the math flags. It usually sets them all to 0, but if you call `NEG` when the register is at its most negative 
+Sets the math flags. It usually sets them to 0, but if you call `NEG` when the register is at its most negative 
 value, the register will remain the same and `OF` will become 1. This is for complicated math reasons.
 
 ### NOP
 
-`NOP`: Do nothing. This is occasionally useful. It's also really easy to implement.
+`NOP`: Do nothing. This is occasionally useful. 
+
+It's also really easy to implement.
 
 ### NOT
 
 `NOT R0`: If R0 is 0, set it to 1. Else, set it to 0.
 
-### SUB
+### READ
 
-`SUB R0 V1`: Calculate R0 - V1, and store the result in R0.
-
-This works with signed and unsigned numbers (thanks, 2s complement!).
-
-Sets the math flags.
-
-### SUBS
-
-`SUB R0 SV1`: Calculate R0 - SV1, and store the result in R0.
-
-Sets the math flags and move flags.
-
-### SWP
-
-`SWP R0 R1`: Swap the values of R0 and R1.
-
-Sets the move flags.
-
-### WRITE
-
-`WRITE SV0 V1 L2`: Copy SV0 bytes from V1 and write them to L2.
+`READ IV0 XL1 R2`: Copy IV0 bytes from XL1 and store them to R2.
 
 For example, imagine we have a computer with a 64-bit R0 and R1, connected to a tape drive via D0:
 
@@ -272,5 +224,25 @@ R0: 0x56789ABC | R1: 0x4
 12 34 56 78 9A BC DE FF ...
                   ^^
 ```
+
+Sets the move flags.
+
+### SUB
+
+`SUB R0 IV1`: Calculate R0 - IV1, and store the result in R0.
+
+This works with signed and unsigned numbers (thanks, 2s complement!).
+
+Sets the math flags and move flags.
+
+### SWP
+
+`SWP R0 R1`: Swap the values of R0 and R1.
+
+Sets the move flags.
+
+### WRITE
+
+`WRITE IV0 IV1 XL2`: Copy IV0 bytes from IV1 and write them to XL2.
 
 Sets move flags.
