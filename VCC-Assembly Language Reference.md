@@ -114,7 +114,23 @@ After the abbreviation there is a number. This is just its index in the list of 
 understand. Note that `R0` does not necessarily mean Register #0! It just means "the register in argument position 0".
 
 Jump Locations and Immediate Values mean the same thing. Each is used when its semantic meaning would make more sense 
-in this documentation, but they are interchangable to the CPU. 
+in this documentation, but they are interchangable to the CPU.
+
+* [`ADD R0 IV1`](#ADD)
+* [`COPY R0 XL1 XL2`](#COPY)
+* [`DEC R0`](#DEC)
+* [`EMERGENCY`](#EMERGENCY)
+* [`INC R0`](#INC)
+* [`JMP J0` and `Jcc R0 J1`](#Jcc)
+* [`MOV IV0 R1`](#MOV)
+* [`MOVK IV0 R1`](#MOV)
+* [`NEG R0`](#NEG)
+* [`NOP`](#NOP)
+* [`NOT R0`](#NOT)
+* [`READ IV0 XL1 R2`](#READ)
+* [`SUB R0 IV1`](#SUB)
+* [`SWP R0 R1`](#SWP)
+* [`WRITE IV0 IV1 XL2`](#WRITE)
 
 ### ADD
 
@@ -209,7 +225,7 @@ R0: 0x0 | R1: 0x2
 12 34 56 78 9A BC DE FF ...
 ^^
 
-> WRITE R1 D0 R0
+> READ R1 D0 R0
 R0: 0x1234 | R1: 0x2
 12 34 56 78 9A BC DE FF ...
       ^^
@@ -217,7 +233,7 @@ R0: 0x1234 | R1: 0x2
 > MOV 4 R1
 R0 : 0x1234 | R1: 0x4
 
-> WRITE R1 D0 R0
+> READ R1 D0 R0
 R0: 0x56789ABC | R1: 0x4
 12 34 56 78 9A BC DE FF ...
                   ^^
