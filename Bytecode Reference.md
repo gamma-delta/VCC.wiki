@@ -21,7 +21,92 @@ of diamonds, etc.)
 | `0x00` | `NOP` |
 | `0x10` | `MOV` |
 | `0x11` | `MOVK` |
-| `0x12` | `READM` |
-| `0x13` | `WRITEM` |
-| `0x14` | `READD` |
-| `0x15` | `WRITED` |
+| `0x12` | `SWP` |
+| `0x1A` | `READ` |
+| `0x1B` | `WRITE` |
+| `0x1C` | `COPY` |
+| `0x30` | `ADD` |
+| `0x31` | `SUB` |
+| `0x40` | `INC` |
+| `0x41` | `DEC` |
+| `0x42` | `NEG` |
+| `0x43` | `NOT` |
+| `0x50` | `JMP` |
+| `0x51` | `JZ` |
+| `0x52` | `JNZ` |
+| `0x53` | `JGZ` |
+| `0x54` | `JLZ` |
+| `0xFF` | `EMERGENCY` |
+
+Note that:
+* `0x10-0x1F` are related to moving bytes
+* `0x30-0x4F` are related to math, with `0x30-0x3F` being arithmetic and `0x40-0x4F` being bit twiddling
+* `0x50-0x5F` are jumps
+
+## Arguments
+
+A given byte pattern may be interpreted differently depending on the argument it is treated as.
+
+### When expecting a register
+
+If the byte starts with a 1, it is an indexed register. The remaining bytes are the index.
+
+If the byte starts with a 0, it is a special register:
+* `0b00000000`: `NIL`
+* `0b00000001`: `IP`
+* `0b00000010`: `UF`
+* `0b00000011`: `OF`
+* `0b00000100`: `EM`
+* `0b00000101`: `SM`
+* Otherwise: call an emergency
+
+Examples:
+
+* `0b10000000`: R0
+* `0b10000001`: R1
+* `0b10101010`: R42
+* `0b00000000`: NIL
+* `0b00000101`: SM
+
+### When expecting an immediate value / jump location
+
+If the byte starts with `01`, it is a literal. The remaining 6 bits have the length, in bytes, of the literal. Read that
+many more bytes.
+
+If the byte does *not* start with `01`, then it is a register. See above for details.
+
+Examples:
+
+* `0b00000001`: IP
+* `0b01000001`: read 1 more byte as a literal
+* `0b01111111`: read 64 more bytes as a literal
+* `0b11111111`: an illegal register
+
+### When expecting an external value
+
+If the byte starts with a 1, then it is a data interface. The remaining 7 bytes have the index of the interface.
+
+If the byte starts with `01`, then it is a literal. See above for details.
+
+If the byte starts with `00`, it is illegal and an emergency is called.
+
+## Examples
+
+All these numbers are in hex.
+
+`30 80 40 0A`:
+* `30`: Opcode `ADD`
+* `80`: Expecting a register, so R0
+* `41`: Expecting an IV, so read 1 more byte
+* `0A`: Literal 10. End instruction.
+    * This means `ADD R0 10`.
+
+`31 80 81 54 80 42 0C FF`:
+* `31`: Opcode `SUB`
+* `80`: Expecting a register, so R0
+* `81`: Expecting an IV, so R1. End instruction.
+* `54`: Opcode `JLZ`
+* `80`: Expecting an IV, so R0
+* `42`: Expecting an IV, so read 2 more bytes
+* `0C FF`: Literal 3227
+    * This means `SUB R0 R1` then `JLZ R0 3277`

@@ -106,7 +106,6 @@ Documentation for each opcode uses these abbreviations:
 | ---- | ------------ |
 | Register | `R` |
 | Immediate Value | `IV` |
-| Location | `L` |
 | External Location | `XL` |
 | Jump Location | `J` |
 
@@ -128,6 +127,10 @@ in this documentation, but they are interchangable to the CPU.
 * [`NOP`](#NOP)
 * [`NOT R0`](#NOT)
 * [`READ IV0 XL1 R2`](#READ)
+* [`SHLI R0 IV1`](#SHLI)
+* [`SHLU R0 IV1`](#SHLU)
+* [`SHRI R0 IV1`](#SHRI)
+* [`SHRU R0 IV1`](#SHRU)
 * [`SUB R0 IV1`](#SUB)
 * [`SWP R0 R1`](#SWP)
 * [`WRITE IV0 IV1 XL2`](#WRITE)
@@ -240,6 +243,22 @@ R0: 0x56789ABC | R1: 0x4
 ```
 
 Sets the move flags.
+
+### SHLI
+
+`SHLI R0 IV1`: Shift R0 to the left (`<<`) by IV1 bits, with sign extension.
+
+### SHLU
+
+`SHLU R0 IV1`: Shift R1 to the left (`<<`) by IV1 bits, without sign extension.
+
+### SHRI
+
+`SHRI R0 IV1`: Shift R0 to the right (`>>`) by IV1 bits, with sign extension.
+
+### SHRU
+
+`SHRU R0 IV1`: Shift R1 to the right (`>>`) by IV1 bits, without sign extension.
 
 ### SUB
 
