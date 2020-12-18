@@ -81,19 +81,17 @@ Using a sized value as an External Location will read/write at that location in 
 
 Using a Data Interface as an External Location will read/write at that interface.
 
-### Value
-
-Any number. The opcode will only ever read from these. This can be a literal number, a register, an address
-in memory, or a data interface.
-
 ### Immediate Value
 
-A Value that can be gotten immediately. This means a literal or a register.
+A value that can be gotten immediately (aka, without interacting with anything external).
+
+This means a literal or a register.
 
 ## Constants
 
-It's often useful to store a constant value. You can set a value by writing `$NAME = <LITERAL>`. From that point in the
-compilation of the program onwards, you can use `$NAME` in place of a literal and the value will be put in.
+It's often useful to store a constant value. You can set a value by writing `$NAME = <LITERAL>` in your code.
+From that point in the compilation of the program onwards, you can use `$NAME` in place of a literal, and the value 
+will be put in its place.
 
 You can also use this as a *label*. By writing `$LABEL:`, you assign the *memory address of the next opcode* to 
 `$LABEL`. Generally these are used with jump instructions.
@@ -115,8 +113,8 @@ Documentation for each opcode uses these abbreviations:
 After the abbreviation there is a number. This is just its index in the list of arguments, to make it easier to 
 understand. Note that `R0` does not necessarily mean Register #0! It just means "the register in argument position 0".
 
-Jump Locations and Sized Values mean the same thing. Each is used when its semantic meaning would make more sense 
-in this documentation, but they are interchangable. 
+Jump Locations and Immediate Values mean the same thing. Each is used when its semantic meaning would make more sense 
+in this documentation, but they are interchangable to the CPU. 
 
 ### ADD
 
