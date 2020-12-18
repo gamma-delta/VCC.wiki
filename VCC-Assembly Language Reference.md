@@ -109,7 +109,7 @@ in this documentation, but they are interchangable.
 
 This works with signed and unsigned numbers (thanks, 2s complement!).
 
-Sets the math flags and move flags.
+Sets the math flags.
 
 ### ADDS
 
@@ -190,7 +190,7 @@ value, the register will remain the same and `OF` will become 1. This is for com
 
 This works with signed and unsigned numbers (thanks, 2s complement!).
 
-Sets the math flags and move flags.
+Sets the math flags.
 
 ### SUBS
 
