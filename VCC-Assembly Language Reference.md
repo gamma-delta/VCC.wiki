@@ -22,10 +22,33 @@ Here are the types of arguments.
 
 Just a plain ol' number slapped right in the middle of your code.
 
-Literals can only be up to 128 bytes long. This is enough to count to 
-340282366920938463463374607431768211456. You'll be *fine.* 
+Literals can only be up to 64 bits long. If you *really* need more for some awful reason, write it into ROM.
 
-If you *really* need more for some awful reason, write it into ROM.
+Trying to read more bytes than the size of a literal returns 0 as the most significant bits. Trying to read
+too few returns only the least significant bits.
+
+Example: 
+
+```
+; In this example, R1 is 4 bytes long.
+
+$VALUE = 0x1234
+
+; Write 1 byte to R1 (too few)
+MOV 1 R0
+WRITE R0 $VALUE R1
+; R1 = 0x00000034
+
+; Write 4 bytes to R1 (too many)
+MOV 4 R0
+WRITE R0 $VALUE R1
+; R1 = 0x00001234
+```
+
+When writing a literal in decimal, it will use the fewest number of bytes it can and still fit the whole literal.
+When writing in hex, you can control how long you want the literal to be by putting extra 0s in front.
+
+`0x01` is 1 byte, `0x0001` is 2 bytes, and `0x0000000001` is 5 bytes.
 
 ### Register
 
@@ -52,15 +75,35 @@ One of your computer's data interfaces. In assembly, they are written `D0`, `D1`
 
 ### Memory Address
 
-Putting a `*` sign before a Value makes it into a memory address. This will read from memory at that point.
+Putting a `*` sign before a Sized Value makes it into a memory address. This will read from memory at that point.
 
 * `*0x1234`: the value at memory location 0x1234
 * `*R0`: the value at wherever R0 points to. If R0 contains `0x4433`, this is the value at location 0x4433.
 * `*D3`: read a value from Data Interface #3, and use it as an index.
 
-You can use multiple of these. `**0xBEAD` means look at address 0xBEAD, and use *that* value as an index.
+Memory addresses are not sized by default; it just says where to start, not how many bytes afterwards are in your
+value. You can coerce one into being sized by putting a literal after the asterisk, and a `'` to end it.
+See this example:
 
-These are alternately known as references or addresses.
+```
+Here are the first 8 bytes in the computer's memory.
+Don't worry about what they contain right now; just think about
+their indices.
+[0] [1] [2] [3] [4] [5] [6] [7]
+
+`*2` refers to:
+[0] [1] [2] [3] [4] [5] [6] [7]
+         ^---... an unsized value starting at address 2
+
+`*4'2` refers to:
+[0] [1] [2] [3] [4] [5] [6] [7]
+         ^^^^^^^^^^^^^ ... these specific 4 bytes.
+```
+
+You can use multiple of these. `**8'0xBEAD` means look at address 0xBEAD, read 8 bytes, and use *that* value as an
+index.
+
+These are alternately known as references or pointers.
 
 ### Value
 
