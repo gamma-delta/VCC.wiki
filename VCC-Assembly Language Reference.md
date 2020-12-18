@@ -167,34 +167,6 @@ R0: 0x000000AA
 
 Sets the move flags.
 
-### MOVVAR
-
-`MOV V0 R1 L2`: Copy R1 bytes from V0 to L2.
-
-For example, imagine we have a computer with a 64-bit R0 and R1 connected to a tape drive at D0:
-
-```
-> To start:
-R0: 0x0 | R1: 0x2
-12 34 56 78 9A BC DE FF ...
-^^
-
-> MOVVAR D0 R1 R0
-R0: 0x1234 | R1: 0x2
-12 34 56 78 9A BC DE FF ...
-      ^^
-
-> MOV 4 R1
-R0 : 0x1234 | R1: 0x4
-
-> MOVVAR D0 R1 R0
-R0: 0x56789ABC | R1: 0x4
-12 34 56 78 9A BC DE FF ...
-                  ^^
-```
-
-Sets the move flags.
-
 ### NEG
 
 `NEG R0`: Negate the value of R0: negative becomes positive and positive becomes negative. 0 stays the same.
@@ -209,16 +181,6 @@ value, the register will remain the same and `OF` will become 1. This is for mat
 ### NOT
 
 `NOT R0`: If R0 is 0, set it to 1. Else, set it to 0.
-
-### READ
-
-`READ SV0 D1 L2`: Read SV0 bytes from D1 and save it to L2.
-
-Sets move flags.
-
-### READS
-
-`READS D0 R1`: Read a number of bytes from D0 equal to the size of R1 and save it to R1.
 
 ### SUB
 
@@ -244,8 +206,26 @@ Sets the move flags.
 
 `WRITE SV0 D1 L2`: Copy SV0 bytes from D1 and write them to L2.
 
+For example, imagine we have a computer with a 64-bit R0 and R1 connected to a tape drive at D0:
+
+```
+> To start:
+R0: 0x0 | R1: 0x2
+12 34 56 78 9A BC DE FF ...
+^^
+
+> WRITE R1 D0 R0
+R0: 0x1234 | R1: 0x2
+12 34 56 78 9A BC DE FF ...
+      ^^
+
+> MOV 4 R1
+R0 : 0x1234 | R1: 0x4
+
+> WRITE R1 D0 R0
+R0: 0x56789ABC | R1: 0x4
+12 34 56 78 9A BC DE FF ...
+                  ^^
+```
+
 Sets move flags.
-
-### WRITES
-
-`WRITES R0 L1`: Copy all the bytes from R0 and write them to L1.

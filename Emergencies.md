@@ -8,3 +8,4 @@ the closest one. If there is a distance tie, it picks at random.
 Emergencies happen:
 
 * when a CPU tries to do something in a region of memory where it is invalid, like executing outside of a XRAM region
+* after the `EMERGENCY` opcode is executed.
