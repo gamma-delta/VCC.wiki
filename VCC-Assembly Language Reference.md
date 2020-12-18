@@ -22,8 +22,10 @@ Here are the types of arguments.
 
 Just a plain ol' number slapped right in the middle of your code.
 
-Literals can only be up to 256 bytes long. This is enough to count to 
-115792089237316195423570985008687907853269984665640564039457584007913129639936. You'll be *fine.*
+Literals can only be up to 128 bytes long. This is enough to count to 
+340282366920938463463374607431768211456. You'll be *fine.* 
+
+If you *really* need more for some awful reason, write it into ROM.
 
 ### Register
 
@@ -149,7 +151,7 @@ Sets the move flags.
 
 ### MOVK
 
-`MOVSOME SV0 L1`: Copy the value in SV0 to L1. If SV0 is smaller than L1, keep the most significant bits of L1 while
+`MOVK SV0 L1`: Copy the value in SV0 to L1. If SV0 is smaller than L1, keep the most significant bits of L1 while
 overwriting the least significant bits.
 
 Example:
@@ -172,7 +174,7 @@ Sets the move flags.
 `NEG R0`: Negate the value of R0: negative becomes positive and positive becomes negative. 0 stays the same.
 
 Sets the math flags. It usually sets them all to 0, but if you call `NEG` when the register is at its most negative 
-value, the register will remain the same and `OF` will become 1. This is for math reasons.
+value, the register will remain the same and `OF` will become 1. This is for complicated math reasons.
 
 ### NOP
 
@@ -204,9 +206,9 @@ Sets the move flags.
 
 ### WRITE
 
-`WRITE SV0 D1 L2`: Copy SV0 bytes from D1 and write them to L2.
+`WRITE SV0 V1 L2`: Copy SV0 bytes from V1 and write them to L2.
 
-For example, imagine we have a computer with a 64-bit R0 and R1 connected to a tape drive at D0:
+For example, imagine we have a computer with a 64-bit R0 and R1, connected to a tape drive via D0:
 
 ```
 > To start:
