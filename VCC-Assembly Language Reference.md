@@ -172,11 +172,11 @@ in this documentation, but they are interchangable to the CPU.
 
 * [`ADD R0 IV1`](#ADD)
 * [`CALL J0`](#CALL)
-* [`COPY R0 XL1 XL2`](#COPY)
+* [`COPY IV0 XL1 XL2`](#COPY)
 * [`DEC R0`](#DEC)
 * [`EMERGENCY`](#EMERGENCY)
 * [`INC R0`](#INC)
-* [`JMP J0` and `Jcc R0 J1`](#Jcc)
+* [`JMP J0` and `Jcc IV0 J1`](#Jcc)
 * [`MOV IV0 R1`](#MOV)
 * [`MOVK IV0 R1`](#MOV)
 * [`NEG R0`](#NEG)
@@ -210,7 +210,7 @@ This is useful with `RET`. You can use `CALL` to go to a subroutine and `RET` to
 
 ### COPY
 
-`COPY R0 XL1 XL2`: Copy R0 bytes from XL1 and write them to XL2.
+`COPY IV0 XL1 XL2`: Copy IV0 bytes from XL1 and write them to XL2.
 
 ### DEC
 
@@ -233,10 +233,10 @@ Sets the math flags.
 The various types of jump.
 
 * `JMP J0`: Jump to J0. (Incidentally, this is the same as `MOV J0 IP`.)
-* `JZ R0 J1`: Jump to J1 if R0 is 0.
-* `JNZ R0 J1`: Jump to J1 if R0 is not 0.
-* `JGZ R0 J1`: Jump to J1 if R0 is more than 0, considering R0 as signed.
-* `JLZ R0 J1`: Jump to J1 if R0 is more than 0, considering R0 as signed.
+* `JZ IV0 J1`: Jump to J1 if IV0 is 0.
+* `JNZ IV0 J1`: Jump to J1 if IV0 is not 0.
+* `JGZ IV0 J1`: Jump to J1 if IV0 is more than 0, considering IV0 as signed.
+* `JLZ IV0 J1`: Jump to J1 if IV0 is more than 0, considering IV0 as signed.
 
 ### MOV
 
