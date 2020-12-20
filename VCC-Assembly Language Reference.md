@@ -171,17 +171,19 @@ Jump Locations and Immediate Values mean the same thing. Each is used when its s
 in this documentation, but they are interchangable to the CPU.
 
 * [`ADD R0 IV1`](#ADD)
+* [`AND R0 IV1`](#AND)
 * [`CALL J0`](#CALL)
 * [`COPY IV0 XL1 XL2`](#COPY)
 * [`DEC R0`](#DEC)
 * [`EMERGENCY`](#EMERGENCY)
 * [`INC R0`](#INC)
+* [`INV R0`](#INV)
 * [`JMP J0` and `Jcc IV0 J1`](#Jcc)
 * [`MOV IV0 R1`](#MOV)
 * [`MOVK IV0 R1`](#MOV)
 * [`NEG R0`](#NEG)
 * [`NOP`](#NOP)
-* [`NOT R0`](#NOT)
+* [`NOT R0 IV1`](#NOT)
 * [`POP R0`](#POP)
 * [`PUSH IV0`](#PUSH)
 * [`QUERY IV0 R1`](#QUERY)
@@ -201,6 +203,14 @@ in this documentation, but they are interchangable to the CPU.
 This works with signed and unsigned numbers (thanks, 2s complement!).
 
 Sets the math flags and move flags.
+
+### AND
+
+`AND R0 IV1`: Calculate the logical AND of R0 and IV1 and store the result in R0.
+
+You may know this as the `&` operator.
+
+Sets the move flags.
 
 ### CALL
 
@@ -227,6 +237,10 @@ Sets the math flags.
 `INC R0`: Add 1 to R0.
 
 Sets the math flags.
+
+### INV
+
+`INV R0`: If R0 is 0, set it to 1. Else, set it to 0.
 
 ### Jcc
 
@@ -279,7 +293,15 @@ It's also really easy to implement.
 
 ### NOT
 
-`NOT R0`: If R0 is 0, set it to 1. Else, set it to 0.
+`NOT R0`: Calculate the logical NOT of R0 and store the result in R0.
+
+You may know this as the `!` or `~` operator.
+
+### OR
+
+`OR R0 IV1`: Calculate the logical OR of R0 and IV1, and store the result in R0.
+
+You may know this as the `|` operator.
 
 ### POP
 

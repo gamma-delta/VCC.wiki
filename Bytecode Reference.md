@@ -32,7 +32,11 @@ of diamonds, etc.)
 | `0x40` | `INC` |
 | `0x41` | `DEC` |
 | `0x42` | `NEG` |
-| `0x43` | `NOT` |
+| `0x43` | `INV` |
+| `0x44` | `AND` |
+| `0x45` | `OR` |
+| `0x46` | `XOR` |
+| `0x47` | `NOT` |
 | `0x48` | `SHL` |
 | `0x49` | `SHR` |
 | `0x4A` | `SHRU` |
