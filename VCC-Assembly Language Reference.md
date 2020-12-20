@@ -303,6 +303,36 @@ Note this does not reverse the order of the bytes or clear the old values:
 
 `PUSH IV0`: Push the contents of IV0 onto the stack, and increase the stack pointer by the number of bytes written.
 
+### QUERY
+
+`QUERY IV0 R1`: Query the motherboard and CPU for information.
+
+The query given is determined by IV0, and may read information from R1. The result is written back to R1.
+
+| `IV0` | Query Executed |
+| --- | --- |
+| `0x00` | Return the number of CPUs attached to the computer. |
+| `0x01` | Return which group of CPUs this executes in. In other words, CPUs lower than this will always execute
+before, and CPUs higher will always execute after. All CPUs with the same number are executed in a random order.
+(See the [CPU block](Computer%20Components#cpus) for more info.) |
+| `0x02` | Return how many other CPUs are in this group. |
+| `0x03` | Return the number of external registers this CPU can see (except for registers extending IP and SP). |
+| `0x04` | Read R1, and return how many separate registers this CPU considers to have that index. For example, if R1 is
+`4`, this returns the number of registers `R4` may refer to, which may be 0. |
+| `0x05` | Return how many RAM blocks this CPU can access. |
+| `0x06` | Return how many EXRAM blocks this CPU can access. |
+| `0x07` | Return how many ROM blocks this CPU can access. |
+| `0x08` | Return how many RAM blocks this CPU can access. |
+| `0x09` | Return how many data interfaces this CPU can access. |
+| `0x0A` | Read R1, and return how many separate data interfaces this CPU considers to have that index. (See `0x04`.)
+| `0x0B` | Return the absolute position SP points to in memory. |
+| `0x0C` | Return the number of Overclocks attached to the computer. |
+| `0xFF` | Return a random unsigned number between 0 and R1. |
+
+An invalid query ID will leave R1 unchanged.
+
+Sets the move flags (for putting the result back in R1).
+
 ### READ
 
 `READ IV0 XL1 R2`: Copy IV0 bytes from XL1 and store them to R2.
