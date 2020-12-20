@@ -98,9 +98,7 @@ Examples:
 
 If the byte starts with a 1, then it is a data interface. The remaining 7 bytes have the index of the interface.
 
-If the byte starts with `01`, then it is an address in memory; read a literal. See above for details.
-
-If the byte starts with `00`, it is illegal and an emergency is called.
+Otherwise, it is an address in memory. Disregard the rest of the byte, and read an IV.
 
 ## Examples
 
