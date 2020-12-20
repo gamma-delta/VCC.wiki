@@ -184,6 +184,7 @@ in this documentation, but they are interchangable to the CPU.
 * [`NOT R0`](#NOT)
 * [`POP R0`](#POP)
 * [`PUSH IV0`](#PUSH)
+* [`QUERY IV0 R1`](#QUERY)
 * [`READ IV0 XL1 R2`](#READ)
 * [`RET`](#RET)
 * [`SHL R0 IV1`](#SHL)
@@ -312,9 +313,8 @@ The query given is determined by IV0, and may read information from R1. The resu
 | `IV0` | Query Executed |
 | --- | --- |
 | `0x00` | Return the number of CPUs attached to the computer. |
-| `0x01` | Return which group of CPUs this executes in. In other words, CPUs lower than this will always execute
-before, and CPUs higher will always execute after. All CPUs with the same number are executed in a random order.
-(See the [CPU block](Computer%20Components#cpus) for more info.) |
+<!-- sorry for the horridly long line but markdown doesn't handle multi-line tables -->
+| `0x01` | Return which group of CPUs this executes in. In other words, CPUs lower than this will always execute before, and CPUs higher will always execute after. All CPUs with the same number are executed in a random order. (See the [CPU block](Computer%20Components#cpus) for more info.) |
 | `0x02` | Return how many other CPUs are in this group. |
 | `0x03` | Return the number of external registers this CPU can see (except for registers extending IP and SP). |
 | `0x04` | Read R1, and return how many separate registers this CPU considers to have that index. For example, if R1 is
