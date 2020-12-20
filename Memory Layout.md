@@ -38,10 +38,4 @@ for a total 0x130400 or 1,246,208 bytes.
 * RAM can be read and written.
 * ROM can be read.
 
-Trying to do an operation that is not supported results in an Emergency.
-
-You *cannot read or write over a boundary in one operation,* lest an Emergency get called. This might happen when 
-interpreting an instruction *or* executing it.
-
-Instructions can bridge two XRAM blocks, but only between parts. You can't split a literal in half, but you can have
-the opcode on one block and the arguments on the next.
+Trying to do an operation that is not supported (like writing to ROM) results in an Emergency.

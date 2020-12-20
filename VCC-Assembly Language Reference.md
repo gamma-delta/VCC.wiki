@@ -171,6 +171,7 @@ Jump Locations and Immediate Values mean the same thing. Each is used when its s
 in this documentation, but they are interchangable to the CPU.
 
 * [`ADD R0 IV1`](#ADD)
+* [`CALL J0`](#CALL)
 * [`COPY R0 XL1 XL2`](#COPY)
 * [`DEC R0`](#DEC)
 * [`EMERGENCY`](#EMERGENCY)
@@ -181,10 +182,12 @@ in this documentation, but they are interchangable to the CPU.
 * [`NEG R0`](#NEG)
 * [`NOP`](#NOP)
 * [`NOT R0`](#NOT)
+* [`POP R0`](#POP)
+* [`PUSH IV0`](#PUSH)
 * [`READ IV0 XL1 R2`](#READ)
-* [`SHLI R0 IV1`](#SHLI)
-* [`SHLU R0 IV1`](#SHLU)
-* [`SHRI R0 IV1`](#SHRI)
+* [`RET`](#RET)
+* [`SHL R0 IV1`](#SHL)
+* [`SHR R0 IV1`](#SHR)
 * [`SHRU R0 IV1`](#SHRU)
 * [`SUB R0 IV1`](#SUB)
 * [`SWP R0 R1`](#SWP)
@@ -296,25 +299,9 @@ Note this does not reverse the order of the bytes or clear the old values:
 ; and NOT 0xAB896745
 ```
 
-### POPS
-
-`POPS IV0 R1`: Copy the top IV0 bytes of the stack to R1, and decrease the stack pointer by the number of bytes
-written.
-
-Incidentally, `POPS IV0 NIL` is the same as `SUB SP IV0`.
-
-Sets the move flags.
-
 ### PUSH
 
 `PUSH IV0`: Push the contents of IV0 onto the stack, and increase the stack pointer by the number of bytes written.
-
-### PUSHS
-
-`PUSH R0 IV1`: Push the bottom IV1 bytes of R0 onto the stack, and increase the stack pointer by IV1.
-
-Sets the move flags. Squish is 1 if IV1 is smaller than the size of R0. Expand is 1 if IV1 is larger than the size
-of R0.
 
 ### READ
 
@@ -350,17 +337,13 @@ Sets the move flags.
 
 This is usually used along with `CALL` unless you're doing something *really* weird (ROP, anyone?).
 
-### SHLI
+### SHL
 
-`SHLI R0 IV1`: Shift R0 to the left (`<<`) by IV1 bits, with sign extension.
+`SHL R0 IV1`: Shift R0 to the left (`<<`) by IV1 bits.
 
-### SHLU
+### SHR
 
-`SHLU R0 IV1`: Shift R1 to the left (`<<`) by IV1 bits, without sign extension.
-
-### SHRI
-
-`SHRI R0 IV1`: Shift R0 to the right (`>>`) by IV1 bits, with sign extension.
+`SHR R0 IV1`: Shift R0 to the right (`>>`) by IV1 bits, with sign extension.
 
 ### SHRU
 
