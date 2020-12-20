@@ -310,14 +310,14 @@ Note this does not reverse the order of the bytes or clear the old values:
 
 The query given is determined by IV0, and may read information from R1. The result is written back to R1.
 
+<!-- sorry for the horridly long lines, markdown doesn't like line breaks in table cells. -->
 | `IV0` | Query Executed |
 | --- | --- |
 | `0x00` | Return the number of CPUs attached to the computer. |
 | `0x01` | Return which group of CPUs this executes in. In other words, CPUs lower than this will always execute before, and CPUs higher will always execute after. All CPUs with the same number are executed in a random order. (See the [CPU block](Computer%20Components#cpus) for more info.) |
 | `0x02` | Return how many other CPUs are in this group. |
 | `0x03` | Return the number of external registers this CPU can see (except for registers extending IP and SP). |
-| `0x04` | Read R1, and return how many separate registers this CPU considers to have that index. For example, if R1 is
-`4`, this returns the number of registers `R4` may refer to, which may be 0. |
+| `0x04` | Read R1, and return how many separate registers this CPU considers to have that index. For example, if R1 is `4`, this returns the number of registers `R4` may refer to, which may be 0. |
 | `0x05` | Return how many RAM blocks this CPU can access. |
 | `0x06` | Return how many EXRAM blocks this CPU can access. |
 | `0x07` | Return how many ROM blocks this CPU can access. |
