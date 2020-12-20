@@ -132,7 +132,7 @@ One of your computer's data interfaces. In assembly, they are written `D0`, `D1`
 
 This refers to some data location not in the CPU or its registers.
 
-Using a sized value as an External Location will read/write at that location in the CPU's memory.
+Using an Immediate Value as an External Location will read/write at that location in the CPU's memory.
 
 Using a Data Interface as an External Location will read/write at that interface.
 
