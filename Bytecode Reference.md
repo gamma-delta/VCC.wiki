@@ -22,26 +22,35 @@ of diamonds, etc.)
 | `0x10` | `MOV` |
 | `0x11` | `MOVK` |
 | `0x12` | `SWP` |
-| `0x1A` | `READ` |
-| `0x1B` | `WRITE` |
-| `0x1C` | `COPY` |
+| `0x18` | `READ` |
+| `0x19` | `WRITE` |
+| `0x1A` | `COPY` |
+| `0x1B` | `PUSH` |
+| `0x1C` | `POP` |
 | `0x30` | `ADD` |
 | `0x31` | `SUB` |
 | `0x40` | `INC` |
 | `0x41` | `DEC` |
 | `0x42` | `NEG` |
 | `0x43` | `NOT` |
+| `0x48` | `SHL` |
+| `0x49` | `SHR` |
+| `0x4A` | `SHRU` |
 | `0x50` | `JMP` |
 | `0x51` | `JZ` |
 | `0x52` | `JNZ` |
 | `0x53` | `JGZ` |
 | `0x54` | `JLZ` |
+| `0x58` | `CALL` |
+| `0x59` | `RET` |
+| `0xF0` | `QUERY` |
 | `0xFF` | `EMERGENCY` |
 
 Note that:
 * `0x10-0x1F` are related to moving bytes
 * `0x30-0x4F` are related to math, with `0x30-0x3F` being arithmetic and `0x40-0x4F` being bit twiddling
 * `0x50-0x5F` are jumps
+* `0xF0-0xFF` interact with the computer more directly
 
 ## Arguments
 
