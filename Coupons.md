@@ -11,6 +11,8 @@ or collect all N messages!
 Now they have two problems." --Jamie Zawinski
 * "If you don't know what Linux is, it's a bit like ... punching yourself in the face. And when someone says
 'Why are you punching yourself in the face?' you go 'Well, it's free.'" --Matt Parker
+* "If you don't know what Forgecord is, it's a bit like ... punching yourself in the face. And when someone says
+'Why are you punching yourself in the face?' you go 'Well, it's free.'" --Me
 * "Since there's no ending quote mark, everything after this is part of my quote. --Randall Munroe
 * "Hang on, I never said that!" --Direwolf20
 * "Is making up quotes about other people allowed?" --Me

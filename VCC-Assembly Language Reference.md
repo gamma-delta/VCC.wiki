@@ -356,29 +356,7 @@ Sets the move flags (for putting the result back in R1).
 
 ### READ
 
-`READ IV0 XL1 R2`: Copy IV0 bytes from XL1 and store them to R2.
-
-For example, imagine we have a computer with a 64-bit R0 and R1, connected to a tape drive via D0:
-
-```
-; To start:
-R0: 0x0 | R1: 0x2
-12 34 56 78 9A BC DE FF ...
-^^
-
-> READ R1 D0 R0
-R0: 0x1234 | R1: 0x2
-12 34 56 78 9A BC DE FF ...
-      ^^
-
-> MOV 4 R1
-R0 : 0x1234 | R1: 0x4
-
-> READ R1 D0 R0
-R0: 0x56789ABC | R1: 0x4
-12 34 56 78 9A BC DE FF ...
-                  ^^
-```
+`READ XL0 R1`: Read bytes from XL0 and put them in R1. Read as many as required to fill up R1.
 
 Sets the move flags.
 
@@ -416,6 +394,6 @@ Sets the move flags.
 
 ### WRITE
 
-`WRITE IV0 IV1 XL2`: Copy IV0 bytes from IV1 and write them to XL2.
+`WRITE IV0 XL1`: Write the contents of IV0 to XL1.
 
 Sets move flags.
